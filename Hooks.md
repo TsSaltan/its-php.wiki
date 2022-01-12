@@ -1,5 +1,5 @@
 # Работа с хуками
-Функционал хуков описан в файле [ts-framework/Hook.php](https://github.com/TsSaltan/ts-framework/blob/master/ts-framework/Hook.php). Хук позволяет перехватить и выполнить код в том или ином событии, список существующих событий представлен ниже.
+Функционал хуков описан в файле [its-framework/Hook.php](https://github.com/TsSaltan/its-php/blob/master/its-framework/Hook.php). Хук позволяет перехватить и выполнить код в том или ином событии, список существующих событий представлен ниже.
 
 Пример работы с хуком
 ```php
