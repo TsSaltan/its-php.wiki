@@ -15,5 +15,5 @@
         "php": ">=7.1",
         "tssaltan/its-php": "dev-1.0-dev"
     }
-
+}
 ```
