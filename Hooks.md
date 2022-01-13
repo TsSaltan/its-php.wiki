@@ -149,3 +149,6 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 #### `template.dashboard.auth` (UIDashboardTabPanel $tabPane)
 #### `template.dashboard.auth.login`
 #### `template.dashboard.auth.register`
+
+## Referrer
+### `referrer.invite` (int $refId, SingleUser $user)
