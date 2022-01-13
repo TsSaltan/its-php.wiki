@@ -144,3 +144,8 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 ### Dashboard/User
 #### `template.dashboard.user.edit (Template $tpl, array &$configTabs = ['tabName' => 'tabContent'], int &$activeTab)`
 #### `template.dashboard.user.profile (Template $tpl, SingleUser $user)`
+
+### Dashboard / Auth
+#### `template.dashboard.auth` (UIDashboardTabPanel $tabPane)
+#### `template.dashboard.auth.login`
+#### `template.dashboard.auth.register`
