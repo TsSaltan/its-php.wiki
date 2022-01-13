@@ -21,10 +21,9 @@ Hook::register('hook.name', function(){
 
 // Вызов хука где-то в приложении
 Hook::call('hook.name');
-```
 
-Другой пример
-```php
+
+// Другой пример
 Hook::register('another.hook', function(string $a, int $b){
     return $a . '-' . $b;
 }, 0);
@@ -66,14 +65,11 @@ Hook::registerOnce('app.init', function(){
 > При активном плагине **user** происходит создание учётной записи администратора с данными *admin:admin*  
 > Подходит для установки заданий планировщика.  
 
-
-***
-
 ## Plugin
 Хуки, связанные с работой плагинов
 
 ### `plugin.install`
-> Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/its-php/wiki/Установка-приложения).
+> Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/its-php/wiki/Framework-setup).
 ```php
 /**
  * @return array Массив с параметрами, которые необходимо указать в процессе установки
@@ -91,6 +87,26 @@ Hook::registerOnce('plugin.install', function(){
     ];
 });
 ```
+
+## Router
+
+### `router`
+> Позволяет вызвать определенный контроллер для определенного URI
+```php
+/**
+ * @param string $httpMethod GET | POST | PUT | DELETE
+ * @param string $requestUri
+ * @return AbstractController | null
+ */
+Hook::register('router', function(string $httpMethod, string $requestUri){
+    if($httpMethod == "GET" && $requestUri == "/index"){
+        return new MyIndexController;
+    }
+});
+```
+
+***
+*@todo*
 
 ## Menu
 #### `menu.render.dashboard-top`
