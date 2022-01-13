@@ -162,3 +162,6 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 
 ## Referrer
 ### `referrer.invite` (int $refId, SingleUser $user)
+
+## HTTP
+### `http.send` (string &$body, array &$headers, int $code, string $type)
