@@ -72,7 +72,7 @@ Hook::registerOnce('app.init', function(){
 > Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/its-php/wiki/Framework-setup).
 ```php
 /**
- * @return array Массив с параметрами, которые необходимо указать в процессе установки
+ * @return (array) Массив с параметрами, которые необходимо указать в процессе установки
  */
 Hook::registerOnce('plugin.install', function(){
     // Можно указать плагины, от которых зависит текущий плагин
@@ -89,7 +89,6 @@ Hook::registerOnce('plugin.install', function(){
 ```
 
 ## Router
-
 ### `router`
 > Позволяет вызвать определенный контроллер для определенного URI
 ```php
@@ -105,18 +104,29 @@ Hook::register('router', function(string $httpMethod, string $requestUri){
 });
 ```
 
+## Menu
+Хуки, позволяющие добавить либо изменить пункты меню
+#### `menu.render.dashboard-top`
+> Верхнее меню Dashboard  
+> `param` *string* `$method`
+```php
+/**
+ * @param MenuItem $menu
+ */
+Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
+    $menu->add(new MenuItem('Элемент меню', ['url' => Http::makeURI('/dashboard/url'), 'fa' => 'user', 'access' => UserAccess::getAccess('user.self')]), 0);
+});
+```
+
+#### `menu.render.dashboard-sidebar`
+> Боковое меню пользователя
+
+#### `menu.render.dashboard-admin-sidebar`
+> Боковое меню администратора
+
 ***
 *@todo*
 
-## Menu
-#### `menu.render.dashboard-top`
-```php
-Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
-	$menu->add(new MenuItem('Мой профиль', ['url' => Http::makeURI('/dashboard/user/me'), 'fa' => 'user', 'access' => UserAccess::getAccess('user.self')]), 0);
-	$menu->add(new MenuItem('Настройки профиля', ['url' => Http::makeURI('/dashboard/user/me/edit'), 'fa' => 'gear', 'access' => UserAccess::getAccess('user.self')]), 1);
-});
-```
-#### `menu.render.dashboard-admin-sidebar`
 
 ## User
 
