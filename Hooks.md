@@ -58,6 +58,7 @@ Hook::registerOnce('app.init', function(){
     TemplateRoot::add('index', __DIR__ . DS . 'template' . DS . 'index');
 });
 ```
+
 ### `app.install`
 > Вызов хука происходит **до** инициализации процесса установки.  
 
@@ -66,6 +67,15 @@ Hook::registerOnce('app.init', function(){
 > При вызове хука происходит импорт файлов *install.sql* из корневых директорий плагинов (при активном плагине **database**).  
 > При активном плагине **user** происходит создание учётной записи администратора с данными *admin:admin*  
 > Подходит для установки заданий планировщика.  
+
+### `app.error`
+> Ошибка (исключение), непойманное во время работы приложения
+> Например, подходит для перехвата 404 ошибки
+> Можно переопределить контроллер ошибки - `$controller`
+```php
+Hook::registerOnce('app.error', function(BaseException $e, ErrorController $controller){
+});
+```
 
 ## Plugin
 Хуки, связанные с работой плагинов
