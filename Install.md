@@ -37,26 +37,20 @@ RewriteRule .* index.php [L]
 ```php
 include "./vendor/autoload.php"; // include composer autoloader
 
-itsFrame::launch(
-    [
-        'root' => __DIR__, // application root dir (current dir)
-        'plugins' => __DIR__ . DS . 'app' // directory for plugins
-    ], 
-    'its-testing/' // (optional) URI path to directory with application
-);
+itsFrame::init([
+    'root' => __DIR__, // application root dir (current dir)
+    'plugins' => __DIR__ . DS . 'app' // directory for plugins
+])
+->addPlugin('index')
+->start();
 ```
 
 ### Example for *.gitignore* 
 ```
-# Ignore all framework files
-/~dir/*.*
-/~dir/storage/*
-/~dir/ts-framework/*
-/~dir/ts-plugins/*
-/~dir/ts-template/*
-/~dir/vendor/*
+# Ignore vendors
+/vendor/*
 
-# Instead of your project files 
-!/~dir/composer.json
-!/~dir/ts-plugins/my-plugin-name/
+# Ignore editors
+/.idea/*
+/.phpintel/*
 ```
