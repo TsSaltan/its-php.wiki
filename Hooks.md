@@ -172,6 +172,22 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 #### `template.dashboard.auth.login`
 #### `template.dashboard.auth.register`
 
+### Dashboard / Blog
+#### `template.dashboard.post.edit` (DashboardTemplate $tpl, ?Post $post, ?SingleUser $user)
+> Хук вызывается в шаблоне создания либо редактирования поста в блоге
+```php
+/**
+ * @param string $httpMethod GET | POST | PUT | DELETE
+ * @param string $requestUri
+ * @return AbstractController | null
+ */
+Hook::register('template.dashboard.post.edit', function(DashboardTemplate $tpl, ?Post $post, ?SingleUser $user){
+
+});
+```
+
+
+
 ## Referrer
 ### `referrer.invite` (int $refId, SingleUser $user)
 
