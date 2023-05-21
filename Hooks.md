@@ -177,9 +177,9 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 > Хук вызывается в шаблоне создания либо редактирования поста в блоге
 ```php
 /**
- * @param string $httpMethod GET | POST | PUT | DELETE
- * @param string $requestUri
- * @return AbstractController | null
+ * @param DashboardTemplate $tpl
+ * @param Post $post | null
+ * @param SingleUser $user| null
  */
 Hook::register('template.dashboard.post.edit', function(DashboardTemplate $tpl, ?Post $post, ?SingleUser $user){
 
